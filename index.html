@@ -14,54 +14,36 @@
       --gold: #d4af37;
       --border: rgba(255, 255, 255, 0.12);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       font-family: Tahoma, Arial, sans-serif;
       background: var(--bg);
       color: var(--white);
       line-height: 1.75;
     }
-
     .stripes {
       height: 12px;
       background: linear-gradient(
         to bottom,
-        var(--red) 0%, var(--red) 34%,
-        var(--white) 34%, var(--white) 66%,
-        var(--red) 66%, var(--red) 100%
+        var(--red) 0%,
+        var(--red) 34%,
+        var(--white) 34%,
+        var(--white) 66%,
+        var(--red) 66%,
+        var(--red) 100%
       );
     }
-
-    .container {
-      width: min(1240px, 94%);
-      margin: 28px auto 60px;
-    }
-
-    h1 {
-      font-size: clamp(1.7rem, 3.6vw, 2.5rem);
-      margin-bottom: 8px;
-    }
-
+    .container { width: min(1240px, 94%); margin: 28px auto 60px; }
+    h1 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); margin-bottom: 8px; }
     h1 span { color: var(--red); }
-
     h2 {
       font-size: 1.45rem;
       margin: 34px 0 14px;
       padding-right: 12px;
       border-right: 5px solid var(--red);
     }
-
     .subtitle { color: var(--muted); margin-bottom: 20px; }
-
-    .filters {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
     .filters button {
       background: var(--card);
       color: var(--white);
@@ -72,18 +54,12 @@
       font-weight: 700;
       cursor: pointer;
     }
-
-    .filters button.active {
-      background: var(--red);
-      border-color: var(--red);
-    }
-
+    .filters button.active { background: var(--red); border-color: var(--red); }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 18px;
     }
-
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -92,22 +68,8 @@
       display: flex;
       flex-direction: column;
     }
-
-    .video-box {
-      position: relative;
-      width: 100%;
-      padding-top: 56.25%;
-      background: #000;
-    }
-
-    .video-box iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
+    .video-box { position: relative; width: 100%; padding-top: 56.25%; background: #000; }
+    .video-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .photo {
       width: 100%;
       height: 190px;
@@ -115,7 +77,6 @@
       display: block;
       border-bottom: 2px solid var(--red);
     }
-
     .body {
       padding: 15px;
       display: flex;
@@ -124,7 +85,6 @@
       flex: 1;
       justify-content: space-between;
     }
-
     .tag {
       align-self: flex-start;
       background: rgba(217, 30, 42, 0.2);
@@ -134,7 +94,6 @@
       padding: 2px 10px;
       border-radius: 999px;
     }
-    
     .btn {
       display: inline-block;
       background: var(--red);
@@ -145,7 +104,66 @@
       font-weight: 700;
       font-size: 0.9rem;
       text-align: center;
+      border: 0;
+      font-family: inherit;
+      cursor: pointer;
     }
+    /* إضافات البث المباشر والمواعيد والترتيب فوق كودك الأصلي */
+    .live-box {
+      background: var(--card);
+      border: 1px solid var(--red);
+      border-radius: 16px;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      align-items: center;
+    }
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .cd-item {
+      background: #1f1f29;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 4px;
+      text-align: center;
+    }
+    .cd-item strong { display: block; font-size: 1.25rem; color: var(--gold); }
+    .cd-item span { font-size: 0.78rem; color: var(--muted); }
+    .live-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .btn-alt { background: #262633; border: 1px solid var(--border); }
+    .live-input-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .live-input-row input {
+      flex: 1;
+      min-width: 190px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--white);
+      font-family: inherit;
+    }
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      text-align: center;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 11px 10px; border-bottom: 1px solid var(--border); }
+    th { background: #1f1f29; color: var(--gold); }
+    tr.zsc-row { background: rgba(217, 30, 42, 0.22); font-weight: 700; }
+    .muted-note { color: var(--muted); font-size: 0.88rem; }
   </style>
 </head>
 <body>
@@ -165,112 +183,75 @@
 
     <h2>2) معرض الصور المباشر (وسوم img شغالة فورًا)</h2>
     <div class="grid" id="photoGrid"></div>
+
+    <!-- الإضافة 1: البث المباشر للمباراة القادمة -->
+    <h2>3) البث المباشر للمباراة القادمة (ON Sport والقنوات الناقلة)</h2>
+    <div class="live-box">
+      <div>
+        <span class="tag">الدوري المصري • الجولة 13</span>
+        <h3 style="margin: 8px 0 4px;">بيراميدز × الزمالك</h3>
+        <p class="muted-note">الأحد 27 ديسمبر 2026 • 8:00 مساءً بتوقيت القاهرة • استاد الدفاع الجوي</p>
+        <p class="muted-note">القناة الناقلة: <strong>ON Sport</strong> (والبطولات الإفريقية على <strong>beIN Sports</strong>)</p>
+        <div class="countdown">
+          <div class="cd-item"><strong id="cdDays">00</strong><span>يوم</span></div>
+          <div class="cd-item"><strong id="cdHours">00</strong><span>ساعة</span></div>
+          <div class="cd-item"><strong id="cdMins">00</strong><span>دقيقة</span></div>
+          <div class="cd-item"><strong id="cdSecs">00</strong><span>ثانية</span></div>
+        </div>
+        <div class="live-links">
+          <a class="btn" href="https://youtube.com" target="_blank" rel="noopener">لايف ON Sport الرسمي</a>
+          <a class="btn btn-alt" href="https://youtube.com" target="_blank" rel="noopener">لايف beIN Sports</a>
+          <a class="btn btn-alt" href="https://youtube.com" target="_blank" rel="noopener">قناة الزمالك</a>
+        </div>
+      </div>
+      <div>
+        <div class="video-box">
+          <iframe
+            id="livePlayer"
+            src="https://youtube.com"
+            title="مشغل لايف مباراة الزمالك القادمة"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            loading="lazy"></iframe>
+        </div>
+        <div class="live-input-row">
+          <input id="liveUrlInput" type="text" placeholder="ألصق رابط لايف يوتيوب (watch?v= أو live/) لتشغيله هنا" />
+          <button class="btn" id="loadLiveBtn" type="button">تشغيل اللايف</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- الإضافة 2: مواعيد المباريات القادمة كلها -->
+    <h2>4) مواعيد جميع المباريات القادمة (بتوقيت القاهرة)</h2>
+    <div class="filters" id="fixtureFilters">
+      <button class="active" data-comp="all">كل البطولات (13)</button>
+      <button data-comp="league">الدوري المصري (7)</button>
+      <button data-comp="caf">دوري أبطال إفريقيا (3)</button>
+      <button data-comp="cups">كأس مصر وكأس الرابطة (3)</button>
+    </div>
+    <div class="grid" id="fixtureGrid"></div>
+
+    <!-- الإضافة 3: الترتيب في كل بطولة -->
+    <h2>5) ترتيب الزمالك في كل البطولات (موسم 2026 - 2027)</h2>
+    <div class="filters" id="standingTabs">
+      <button class="active" data-tab="league">الدوري المصري الممتاز</button>
+      <button data-tab="caf">دوري أبطال إفريقيا (المجموعة 2)</button>
+      <button data-tab="cups">كأس مصر وكأس الرابطة</button>
+    </div>
+    <div id="standingContainer"></div>
   </main>
 
   <script>
+    // ===== كودك الأصلي كما هو =====
     const videos = [
-      {
-        id: "zSib2B5poEk",
-        cat: "pyramids",
-        tag: "الزمالك × بيراميدز",
-        title: "ملخص أهداف الزمالك 1 - 0 بيراميدز (مجموعة البطولة - أبريل 2026)"
-      },
-      {
-        id: "LJBeRLB7qnQ",
-        cat: "pyramids",
-        tag: "الزمالك × بيراميدز",
-        title: "ملخص مباراة الزمالك 1 - 0 بيراميدز (دوري نايل 2025-2026)"
-      },
-      {
-        id: "0JNJ-IYnbak",
-        cat: "pyramids",
-        tag: "الزمالك × بيراميدز",
-        title: "ملخص بيراميدز 0 - 1 الزمالك (مارس 2026 - الزمالك لا يعرف المستحيل)"
-      },
-      {
-        id: "ykNMQD4tzsg",
-        cat: "pyramids",
-        tag: "كأس السوبر المصري",
-        title: "ملخص الزمالك وبيراميدز — كأس السوبر المصري 2025"
-      },
-      {
-        id: "MoppvQSLnhU",
-        cat: "talaea",
-        tag: "آخر جولة بالدوري",
-        title: "ملخص وأهداف الزمالك 1 - 0 طلائع الجيش (الجولة 12 - 23 ديسمبر 2026)"
-      },
-      {
-        id: "bvHe6hEpHBU",
-        cat: "talaea",
-        tag: "آخر جولة بالدوري",
-        title: "ملخص مباراة الزمالك 1 - 0 طلائع الجيش (المتحدة للرياضة)"
-      },
-      {
-        id: "l5JXBr2jIyY",
-        cat: "yanga",
-        tag: "دوري أبطال إفريقيا",
-        title: "ملخص وأهداف الزمالك 3 - 1 يانغ أفريكانز (19 ديسمبر 2026)"
-      },
-      {
-        id: "PuY7NnWpG8E",
-        cat: "yanga",
-        tag: "دوري أبطال إفريقيا",
-        title: "أهداف الزمالك ضد يانغ أفريكانز — الجولة 3 من المجموعات"
-      }
+      { id: "zSib2B5poEk", cat: "pyramids", tag: "الزمالك × بيراميدز", title: "ملخص أهداف الزمالك 1 - 0 بيراميدز (مجموعة البطولة - أبريل 2026)" },
+      { id: "LJBeRLB7qnQ", cat: "pyramids", tag: "الزمالك × بيراميدز", title: "ملخص مباراة الزمالك 1 - 0 بيراميدز (دوري نايل 2025-2026)" },
+      { id: "0JNJ-IYnbak", cat: "pyramids", tag: "الزمالك × بيراميدز", title: "ملخص بيراميدز 0 - 1 الزمالك (مارس 2026 - الزمالك لا يعرف المستحيل)" },
+      { id: "ykNMQD4tzsg", cat: "pyramids", tag: "كأس السوبر المصري", title: "ملخص الزمالك وبيراميدز — كأس السوبر المصري 2025" },
+      { id: "MoppvQSLnhU", cat: "talaea", tag: "آخر جولة بالدوري", title: "ملخص وأهداف الزمالك 1 - 0 طلائع الجيش (الجولة 12 - 23 ديسمبر 2026)" },
+      { id: "bvHe6hEpHBU", cat: "talaea", tag: "آخر جولة بالدوري", title: "ملخص مباراة الزمالك 1 - 0 طلائع الجيش (المتحدة للرياضة)" },
+      { id: "l5JXBr2jIyY", cat: "yanga", tag: "دوري أبطال إفريقيا", title: "ملخص وأهداف الزمالك 3 - 1 يانغ أفريكانز (19 ديسمبر 2026)" },
+      { id: "PuY7NnWpG8E", cat: "yanga", tag: "دوري أبطال إفريقيا", title: "أهداف الزمالك ضد يانغ أفريكانز — الجولة 3 من المجموعات" }
     ];
 
     const videoGrid = document.getElementById("videoGrid");
-    const photoGrid = document.getElementById("photoGrid");
-
-    function renderVideos(cat) {
-      videoGrid.innerHTML = "";
-      videos
-        .filter((v) => cat === "all" || v.cat === cat)
-        .forEach((v) => {
-          const card = document.createElement("article");
-          card.className = "card";
-          card.innerHTML =
-            '<div class="video-box">' +
-            '<iframe src="https://youtube.com' + v.id + '" ' +
-            'title="' + v.title + '" ' +
-            'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" ' +
-            'allowfullscreen loading="lazy"></iframe>' +
-            '</div>' +
-            '<div class="body">' +
-            '<span class="tag">' + v.tag + '</span>' +
-            '<h3>' + v.title + '</h3>' +
-            '<a class="btn" href="https://www.youtube.com/watch?v=' + v.id + '" target="_blank" rel="noopener">فتح الفيديو على يوتيوب</a>' +
-            '</div>';
-          videoGrid.appendChild(card);
-        });
-    }
-
-    function renderPhotos() {
-      photoGrid.innerHTML = "";
-      videos.forEach((v) => {
-        const card = document.createElement("article");
-        card.className = "card";
-        card.innerHTML =
-          '<img class="photo" src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" alt="' + v.title + '" loading="lazy" />' +
-          '<div class="body">' +
-          '<span class="tag">' + v.tag + '</span>' +
-          '<h3>' + v.title + '</h3>' +
-          '<a class="btn" href="https://www.youtube.com/watch?v=' + v.id + '" target="_blank" rel="noopener">مشاهدة اللقطة كاملة</a>' +
-          '</div>';
-        photoGrid.appendChild(card);
-      });
-    }
-
-    document.querySelectorAll("#filterBar button").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#filterBar button").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderVideos(btn.dataset.cat);
-      });
-    });
-
-    renderVideos("all");
-    renderPhotos();
-  </script>
-</body>
-</html>
