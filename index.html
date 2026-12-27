@@ -108,7 +108,6 @@
       font-family: inherit;
       cursor: pointer;
     }
-    /* إضافات البث المباشر والمواعيد والترتيب فوق كودك الأصلي */
     .live-box {
       background: var(--card);
       border: 1px solid var(--red);
@@ -184,14 +183,13 @@
     <h2>2) معرض الصور المباشر (وسوم img شغالة فورًا)</h2>
     <div class="grid" id="photoGrid"></div>
 
-    <!-- الإضافة 1: البث المباشر للمباراة القادمة -->
     <h2>3) البث المباشر للمباراة القادمة (ON Sport والقنوات الناقلة)</h2>
     <div class="live-box">
       <div>
         <span class="tag">الدوري المصري • الجولة 13</span>
         <h3 style="margin: 8px 0 4px;">بيراميدز × الزمالك</h3>
         <p class="muted-note">الأحد 27 ديسمبر 2026 • 8:00 مساءً بتوقيت القاهرة • استاد الدفاع الجوي</p>
-        <p class="muted-note">القناة الناقلة: <strong>ON Sport</strong> (والبطولات الإفريقية على <strong>beIN Sports</strong>)</p>
+        <p class="muted-note">القنوات الناقلة: <strong>ON Sport 1</strong> و<strong>ON Sport Max</strong> (والبطولات الإفريقية على <strong>beIN Sports</strong>)</p>
         <div class="countdown">
           <div class="cd-item"><strong id="cdDays">00</strong><span>يوم</span></div>
           <div class="cd-item"><strong id="cdHours">00</strong><span>ساعة</span></div>
@@ -201,7 +199,7 @@
         <div class="live-links">
           <a class="btn" href="https://youtube.com" target="_blank" rel="noopener">لايف ON Sport الرسمي</a>
           <a class="btn btn-alt" href="https://youtube.com" target="_blank" rel="noopener">لايف beIN Sports</a>
-          <a class="btn btn-alt" href="https://youtube.com" target="_blank" rel="noopener">قناة الزمالك</a>
+          <a class="btn btn-alt" href="https://youtube.com" target="_blank" rel="noopener">قناة الزمالك الرسمية</a>
         </div>
       </div>
       <div>
@@ -221,7 +219,6 @@
       </div>
     </div>
 
-    <!-- الإضافة 2: مواعيد المباريات القادمة كلها -->
     <h2>4) مواعيد جميع المباريات القادمة (بتوقيت القاهرة)</h2>
     <div class="filters" id="fixtureFilters">
       <button class="active" data-comp="all">كل البطولات (13)</button>
@@ -231,7 +228,6 @@
     </div>
     <div class="grid" id="fixtureGrid"></div>
 
-    <!-- الإضافة 3: الترتيب في كل بطولة -->
     <h2>5) ترتيب الزمالك في كل البطولات (موسم 2026 - 2027)</h2>
     <div class="filters" id="standingTabs">
       <button class="active" data-tab="league">الدوري المصري الممتاز</button>
@@ -242,7 +238,6 @@
   </main>
 
   <script>
-    // ===== كودك الأصلي كما هو =====
     const videos = [
       { id: "zSib2B5poEk", cat: "pyramids", tag: "الزمالك × بيراميدز", title: "ملخص أهداف الزمالك 1 - 0 بيراميدز (مجموعة البطولة - أبريل 2026)" },
       { id: "LJBeRLB7qnQ", cat: "pyramids", tag: "الزمالك × بيراميدز", title: "ملخص مباراة الزمالك 1 - 0 بيراميدز (دوري نايل 2025-2026)" },
@@ -255,3 +250,15 @@
     ];
 
     const videoGrid = document.getElementById("videoGrid");
+    const photoGrid = document.getElementById("photoGrid");
+
+    function renderVideos(cat) {
+      videoGrid.innerHTML = "";
+      videos
+        .filter((v) => cat === "all" || v.cat === cat)
+        .forEach((v) => {
+          const card = document.createElement("article");
+          card.className = "card";
+          card.innerHTML =
+            '<div class="video-box">' +
+
