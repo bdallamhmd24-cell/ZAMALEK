@@ -173,10 +173,10 @@
 
     <h2>1) الفيديوهات المدمجة (تشغيل مباشر داخل الصفحة)</h2>
     <div class="filters" id="filterBar">
-      <button class="active" data-cat="all">الكل (8)</button>
-      <button data-cat="pyramids">الزمالك × بيراميدز</button>
-      <button data-cat="talaea">الزمالك × طلائع الجيش</button>
-      <button data-cat="yanga">الزمالك × يانغ أفريكانز</button>
+      <button type="button" class="active" data-cat="all">الكل (8)</button>
+      <button type="button" data-cat="pyramids">الزمالك × بيراميدز</button>
+      <button type="button" data-cat="talaea">الزمالك × طلائع الجيش</button>
+      <button type="button" data-cat="yanga">الزمالك × يانغ أفريكانز</button>
     </div>
     <div class="grid" id="videoGrid"></div>
 
@@ -197,16 +197,15 @@
           <div class="cd-item"><strong id="cdSecs">00</strong><span>ثانية</span></div>
         </div>
         <div class="live-links">
-          <a class="btn" href="https://youtube.com" target="_blank" rel="noopener">لايف ON Sport الرسمي</a>
-          <a class="btn btn-alt" href="https://youtube.com" target="_blank" rel="noopener">لايف beIN Sports</a>
-          <a class="btn btn-alt" href="https://youtube.com" target="_blank" rel="noopener">قناة الزمالك الرسمية</a>
+          <a id="onSportLink" class="btn" href="#" target="_blank" rel="noopener">لايف ON Sport الرسمي</a>
+          <a id="beinLink" class="btn btn-alt" href="#" target="_blank" rel="noopener">لايف beIN Sports</a>
+          <a id="zscLink" class="btn btn-alt" href="#" target="_blank" rel="noopener">قناة الزمالك الرسمية</a>
         </div>
       </div>
       <div>
         <div class="video-box">
           <iframe
             id="livePlayer"
-            src="https://youtube.com"
             title="مشغل لايف مباراة الزمالك القادمة"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen
@@ -221,23 +220,38 @@
 
     <h2>4) مواعيد جميع المباريات القادمة (بتوقيت القاهرة)</h2>
     <div class="filters" id="fixtureFilters">
-      <button class="active" data-comp="all">كل البطولات (13)</button>
-      <button data-comp="league">الدوري المصري (7)</button>
-      <button data-comp="caf">دوري أبطال إفريقيا (3)</button>
-      <button data-comp="cups">كأس مصر وكأس الرابطة (3)</button>
+      <button type="button" class="active" data-comp="all">كل البطولات (13)</button>
+      <button type="button" data-comp="league">الدوري المصري (7)</button>
+      <button type="button" data-comp="caf">دوري أبطال إفريقيا (3)</button>
+      <button type="button" data-comp="cups">كأس مصر وكأس الرابطة (3)</button>
     </div>
     <div class="grid" id="fixtureGrid"></div>
 
     <h2>5) ترتيب الزمالك في كل البطولات (موسم 2026 - 2027)</h2>
     <div class="filters" id="standingTabs">
-      <button class="active" data-tab="league">الدوري المصري الممتاز</button>
-      <button data-tab="caf">دوري أبطال إفريقيا (المجموعة 2)</button>
-      <button data-tab="cups">كأس مصر وكأس الرابطة</button>
+      <button type="button" class="active" data-tab="league">الدوري المصري الممتاز</button>
+      <button type="button" data-tab="caf">دوري أبطال إفريقيا (المجموعة 2)</button>
+      <button type="button" data-tab="cups">كأس مصر وكأس الرابطة</button>
     </div>
     <div id="standingContainer"></div>
   </main>
 
   <script>
+    const YT = "https:" + "//www.youtube.com";
+    const YTI = "https:" + "//i.ytimg.com";
+
+    document.getElementById("onSportLink").href = YT + "/@ONSporteg/streams";
+    document.getElementById("beinLink").href = YT + "/@beINSPORTS/streams";
+    document.getElementById("zscLink").href = YT + "/@ZamalekSC/streams";
+    document.getElementById("livePlayer").src = YT + "/embed/zSib2B5poEk";
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
     const videos = [
       { id: "zSib2B5poEk", cat: "pyramids", tag: "الزمالك × بيراميدز", title: "ملخص أهداف الزمالك 1 - 0 بيراميدز (مجموعة البطولة - أبريل 2026)" },
       { id: "LJBeRLB7qnQ", cat: "pyramids", tag: "الزمالك × بيراميدز", title: "ملخص مباراة الزمالك 1 - 0 بيراميدز (دوري نايل 2025-2026)" },
@@ -245,19 +259,3 @@
       { id: "ykNMQD4tzsg", cat: "pyramids", tag: "كأس السوبر المصري", title: "ملخص الزمالك وبيراميدز — كأس السوبر المصري 2025" },
       { id: "MoppvQSLnhU", cat: "talaea", tag: "آخر جولة بالدوري", title: "ملخص وأهداف الزمالك 1 - 0 طلائع الجيش (الجولة 12 - 23 ديسمبر 2026)" },
       { id: "bvHe6hEpHBU", cat: "talaea", tag: "آخر جولة بالدوري", title: "ملخص مباراة الزمالك 1 - 0 طلائع الجيش (المتحدة للرياضة)" },
-      { id: "l5JXBr2jIyY", cat: "yanga", tag: "دوري أبطال إفريقيا", title: "ملخص وأهداف الزمالك 3 - 1 يانغ أفريكانز (19 ديسمبر 2026)" },
-      { id: "PuY7NnWpG8E", cat: "yanga", tag: "دوري أبطال إفريقيا", title: "أهداف الزمالك ضد يانغ أفريكانز — الجولة 3 من المجموعات" }
-    ];
-
-    const videoGrid = document.getElementById("videoGrid");
-    const photoGrid = document.getElementById("photoGrid");
-
-    function renderVideos(cat) {
-      videoGrid.innerHTML = "";
-      videos
-        .filter((v) => cat === "all" || v.cat === cat)
-        .forEach((v) => {
-          const card = document.createElement("article");
-          card.className = "card";
-          card.innerHTML =
-            '<div class="video-box">' +
